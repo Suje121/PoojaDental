@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Vidhi's Dental Care - Creating Beautiful Smiles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #913096;
+            --secondary: #f8f9fa;
+            --accent: #e6f7ff;
+            --text: #333;
+            --light-text: #666;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Top Bar with Opening Hours and Social Media */
+        .highlight-text {
+            color: #d31d1d;
+            font-weight: bold;
+        }
+
+        .time-text {
+             color: #e0e0e0; 
+        }
+
+        .top-bar {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .opening-hours {
+            display: flex;
+            align-items: center;
+        }
+
+        .opening-hours img {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+        }
+
+        .social-media {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-media a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .social-media img {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .social-media a:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-image {
+            height: 70px;
+            width: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .logo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-subtitle {
+            font-size: 14px;
+            color: var(--light-text);
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .whatsapp-float {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #04f77e;
+            border-radius: 50%;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float img {
+            width: 40px;
+            height: 40px;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .slide-1 {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('image/img21.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-2 {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('image/img22.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-3 {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('image/img23.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .slide h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(24, 23, 23, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .slider-dot.active {
+            background-color: white;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.3);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            color: white;
+            font-size: 24px;
+        }
+
+        .slider-arrow:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .slider-arrow.prev {
+            left: 20px;
+        }
+
+        .slider-arrow.next {
+            right: 20px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 60px 0;
+            background: var(--secondary);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-text {
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--secondary);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+
+        .experience-badge {
+            background-color: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            background-color: var(--accent);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-icon img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Approach Section */
+        .approach {
+            background-color: rgb(184, 172, 238)
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .approach-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .approach-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+        }
+
+        .approach-icon img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .approach-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Enhanced Gallery Section */
+        .gallery {
+            background-color: var(--secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-item.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(145, 48, 150, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-icon {
+            color: white;
+            font-size: 2.5rem;
+            transform: scale(0);
+            transition: all 0.3s ease 0.2s;
+        }
+
+        .gallery-item:hover .gallery-icon {
+            transform: scale(1);
+        }
+
+        .gallery-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .gallery-item:hover .gallery-text {
+            transform: translateY(0);
+        }
+
+        .view-all-btn {
+            display: block;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 2001;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            padding: 10px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--secondary);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            min-width: 100%;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .testimonial-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ccc;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .testimonial-dot.active {
+            background-color: var(--primary);
+        }
+
+        /* Google Review Section */
+        .google-review {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 30px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .google-review-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #9235a6;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .google-review-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            background-color: var(--accent);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .contact-icon img {
+            width: 25px;
+            height: 25px;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ebebeb;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .slide h1 {
+                font-size: 36px;
+            }
+            
+            .slide p {
+                font-size: 18px;
+            }
+            
+            .slider-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .floating-whatsapp {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+            }
+
+            .whatsapp-float img {
+                width: 25px;
+                height: 25px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px;
+            }
+
+            .gallery-item {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar with Opening Hours and Social Media -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="opening-hours">
+                <img src="image/alarm-clock-icon.png" alt="Clock Icon">
+                <span>
+                    <span class="highlight-text">Mon - Fri:</span> 
+                    <span class="time-text">Morning 09:00 to 02:00</span> : 
+                    <span class="time-text">Eve 06:00 to 08:00</span> | 
+                    <span class="highlight-text">Sat:</span> 
+                    <span class="time-text">Morning 09:00 to 01:00</span> : 
+                    <span class="time-text">Eve 04:00 to 06:30</span>
+                </span>
+            </div>
+            <div class="social-media">
+                <a href="https://www.facebook.com/" title="Facebook">
+                    <img src="image/facebook.png" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/" title="Instagram">
+                    <img src="image/instagram.png" alt="Instagram">
+                </a>
+                <a href="https://x.com/" title="grok">
+                    <img src="image/grok.png" alt="Twitter">
+                </a>
+                <a href="https://in.linkedin.com/" title="LinkedIn">
+                    <img src="image/linkd.png" alt="LinkedIn">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-container">
+                <div class="logo-image">
+                    <!-- YOUR LOGO HERE -->
+                    <img src="images/logo.png" alt="Dr. Vidhi's Dental Care Logo">
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">Dr. Pooja Yadav Dental Care</div>
+                    <div class="logo-subtitle">Multispecialty Dental Studio</div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Treatment</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                ☰
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider" id="home">
+        <div class="slides">
+            <div class="slide slide-1">
+                <div class="slide-content">
+                    <h1>Creating Beautiful Smiles</h1>
+                    <p>We at Dr. Pooja Yadav Multispeciality Dental Clinic are committed to offering transparent and quality dental treatment.</p>
+                    <a href="#contact" class="btn">Book an Appointment</a>
+                </div>
+            </div>
+            <div class="slide slide-2">
+                <div class="slide-content">
+                    <h1>State-of-the-Art Facilities</h1>
+                    <p>Our modern and inviting dental office is equipped with cutting-edge technology, ensuring that you receive the highest standard of care.</p>
+                    <a href="#services" class="btn">Our Services</a>
+                </div>
+            </div>
+            <div class="slide slide-3">
+                <div class="slide-content">
+                    <h1>Patient-Centered Care</h1>
+                    <p>We prioritize open communication and strive to build lasting relationships with our patients.</p>
+                    <a href="#about" class="btn">About Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="slider-arrow prev">
+            ‹
+        </div>
+        <div class="slider-arrow next">
+            ›
+        </div>
+        <div class="slider-nav">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <span class="stat-text">Years Of Experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5000</span>
+                    <span class="stat-text">Patients</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Learn more about Dr. Pooja Yadav and our dental practice</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Dr. Pooja Yadav Multispeciality Dental Studio</h3>
+                    <p>Dr. Pooja Yadav Multispeciality Dental Studio offering all types of Dental Services.</p>
+                    <p>Dr. Pooja Yadav is a qualified Dental Surgeon practicing since 5 years who has completed her graduation from the prestigious Government Dental College- Pratapgarh, Uttar-Pradesh. She has cleared her USA licensure exams and has completed a 1 year fellowship programme from NYU University. She is a Certified Implantologist and specializes in Full Mouth Rehabilitation Cases.</p>
+                    <a href="#" class="btn btn-primary">MORE ABOUT US</a>
+                </div>
+                <div class="about-image">
+                    <!-- YOUR ABOUT US IMAGE HERE -->
+                    <img src="image/img1.jpg" alt="Dr. Vidhi Sheth">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive dental treatments for all your needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="image/tooth-icon.png" alt="Dental Care">
+                    </div>
+                    <div class="service-content">
+                        <h3>Dental Care Treatment</h3>
+                        <p>Comprehensive dental care treatments using the latest technology and techniques.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="image/medical-briefcase-color-icon.png" alt="Dental Checkup">
+                    </div>
+                    <div class="service-content">
+                        <h3>Dental Check-Up</h3>
+                        <p>Regular dental check-ups to maintain optimal oral health and prevent dental issues.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="image/male-reproductive-systems-icon.png" alt="Dental Implants">
+                    </div>
+                    <div class="service-content">
+                        <h3>Implants</h3>
+                        <p>Replace missing teeth with natural-looking dental implants that function like real teeth.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="image/health-and-safety-color-icon.png" alt="Root Canal">
+                    </div>
+                    <div class="service-content">
+                        <h3>Root Canal Treatment</h3>
+                        <p>Save infected teeth with painless root canal treatments performed by specialists.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section class="approach">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Approach to Dentistry</h2>
+                <p>At Pooja Yadav ' Dental Care, we understand that each patient is unique</p>
+            </div>
+            <div class="approach-grid">
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <img src="image/headache-runny-nose-icon.png" alt="Personalized Care">
+                    </div>
+                    <h3>Personalized Care</h3>
+                    <p>We tailor our treatments to meet individual needs, whether you're seeking routine check-ups, cosmetic enhancements, or restorative procedures.</p>
+                </div>
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <img src="image/hand-washing-icon.png" alt="Modern Facilities">
+                    </div>
+                    <h3>State-of-the-Art Facilities</h3>
+                    <p>Our modern dental office is equipped with cutting-edge technology, ensuring you receive the highest standard of care.</p>
+                </div>
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <img src="image/man-with-face-mask-icon.png" alt="Patient Care">
+                    </div>
+                    <h3>Patient-Centered Care</h3>
+                    <p>We prioritize open communication and build lasting relationships with our patients. Your comfort and satisfaction are paramount.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Testimonials</h2>
+                <p>What Our Customers Say?</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-slides">
+                    <div class="testimonial">
+                        <p class="testimonial-text">"I wanted to take a moment to express my heartfelt gratitude for the exceptional treatment I received at your dental practice. From start to finish, you provided a level of care and expertise that exceeded my expectations."</p>
+                        <p class="testimonial-author">- Samreen Sayed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="google-review">
+                <p>For Google Reviews, Click Below</p>
+                <a href="#" class="google-review-btn">
+                    <img src="image/google-color-icon.png" alt="Google">
+                    <span>review us on Google</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Gallery</h2>
+                <p>Explore Our Dental Clinic and Patient Success Stories</p>
+            </div>
+            <div class="gallery-grid">
+                <!-- First 4 images visible by default -->
+                <div class="gallery-item show">
+                    <img src="image/Dentistry.jpg" alt="Dental Clinic Interior">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Clinic Interior</div>
+                </div>
+                <div class="gallery-item show">
+                    <img src="image/bb.jpg" alt="Dental Equipment">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Modern Equipment</div>
+                </div>
+                <div class="gallery-item show">
+                    <img src="image/img26.jpg" alt="Dental Procedure">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Dental Procedure</div>
+                </div>
+                <div class="gallery-item show">
+                    <img src="image/img24.jpg" alt="Patient Care">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Patient Care</div>
+                </div>
+                
+                <!-- Remaining images hidden by default -->
+                <div class="gallery-item hidden">
+                    <img src="image/img25.jpg" alt="Dental Technology">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Advanced Technology</div>
+                </div>
+                <div class="gallery-item hidden">
+                    <img src="image/pexels-photo-4421483.jpeg" alt="Smile Makeover">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Smile Makeover</div>
+                </div>
+                <div class="gallery-item hidden">
+                    <img src="image/thumb-1920-885213.jpg" alt="Dental Surgery">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Dental Surgery</div>
+                </div>
+                <div class="gallery-item hidden">
+                    <img src="image/g-5.jpg" alt="Teeth Whitening">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Teeth Whitening</div>
+                </div>
+                <div class="gallery-item hidden">
+                    <img src="image/img27.jpg" alt="Clinic Environment">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Clinic Environment</div>
+                </div>
+                <div class="gallery-item hidden">
+                    <img src="image/img28.jpg" alt="Dental Implants">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Dental Implants</div>
+                </div>
+                <div class="gallery-item hidden">
+                    <img src="image/img29.jpg" alt="Orthodontics">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Orthodontics</div>
+                </div>
+                <div class="gallery-item hidden">
+                    <img src="image/img30.jpg" alt="Patient Success">
+                    <div class="gallery-overlay">
+                        <div class="gallery-icon">🔍</div>
+                    </div>
+                    <div class="gallery-text">Patient Success</div>
+                </div>
+            </div>
+            
+            <!-- View All Button -->
+            <div class="view-all-btn">
+                <button id="viewAllBtn" class="btn btn-primary">View All Photos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <button class="lightbox-close">&times;</button>
+        <div class="lightbox-nav">
+            <button class="lightbox-prev">‹</button>
+            <button class="lightbox-next">›</button>
+        </div>
+        <div class="lightbox-content">
+            <img src="" alt="">
+            <div class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch to book your appointment</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="image/location-icon.png" alt="Location">
+                        </div>
+                        <div class="contact-details">
+                            <h3>Clinic Address</h3>
+                            <p>Dr. Pooja Yadav Dental Clinic<br>
+                            Pratapgarh , Uttar-Pradesh,<br>
+                            Opp. Maa Behla Devi Temple, Post Office, Pratapgarh Uttar-Pradesh</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="image/call-square-icon.png" alt="Phone">
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>+91-8822773355 / +91-9922774488</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="image/gmail-icon.png" alt="Email">
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>Poojayadav123@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Dr. Pooja Yadav is a qualified Dental Surgeon practicing since 5 years who has completed her graduation from the prestigious Government Dental College - Pratapgarh, Uttar-Pradesh.</p>
+                    <a href="#" class="btn btn-primary">READ MORE</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Useful Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">HOME</a></li>
+                        <li><a href="#about">ABOUT US</a></li>
+                        <li><a href="#testimonials">TESTIMONIALS</a></li>
+                        <li><a href="#gallery">GALLERY</a></li>
+                        <li><a href="#contact">CONTACT US</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="image/location-icon.png" alt="Location">
+                        </div>
+                        <div class="contact-details">
+                            <p>Dr. Pooja's Dental Clinic<br>
+                           Pratapgarh , Uttar-Pradesh<br>
+                            Opp. Maa Behla Devi Temple, Post Office, Pratapgarh Uttar-Pradesh</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="image/call-square-icon.png" alt="Phone">
+                        </div>
+                        <div class="contact-details">
+                            <p>+91-8355954665 / +91-9833239296</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="image/gmail-icon.png" alt="Email">
+                        </div>
+                        <div class="contact-details">
+                            <p>Pooja123@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 All Rights Reserved www.drPoojadental.com | Powered By : MONU YADAV | Created By :- MONU YADAV</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-whatsapp">
+        <a href="https://web.whatsapp.com/" target="_blank" class="whatsapp-float">
+            <img src="image/whatsapp-white-icon.png" alt="WhatsApp">
+        </a>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Form Submission
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Image Slider
+        const slides = document.querySelector('.slides');
+        const slideItems = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.querySelector('.slider-arrow.prev');
+        const nextBtn = document.querySelector('.slider-arrow.next');
+        let currentSlide = 0;
+        const slideCount = slideItems.length;
+
+        // Function to update slider position
+        function updateSlider() {
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update active dot
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slideCount;
+            updateSlider();
+        }
+
+        // Previous slide
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+            updateSlider();
+        }
+
+        // Auto slide every 5 seconds
+        let slideInterval = setInterval(nextSlide, 5000);
+
+        // Event listeners for slider controls
+        nextBtn.addEventListener('click', () => {
+            clearInterval(slideInterval);
+            nextSlide();
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            clearInterval(slideInterval);
+            prevSlide();
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                clearInterval(slideInterval);
+                currentSlide = parseInt(this.getAttribute('data-slide'));
+                updateSlider();
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+        });
+
+        // View All Button Functionality
+        const viewAllBtn = document.getElementById('viewAllBtn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        let allImagesVisible = false;
+
+        viewAllBtn.addEventListener('click', function() {
+            if (!allImagesVisible) {
+                // Show all images
+                galleryItems.forEach(item => {
+                    item.classList.remove('hidden');
+                    item.classList.add('show');
+                });
+                viewAllBtn.textContent = 'Show Less';
+                allImagesVisible = true;
+            } else {
+                // Show only first 4 images
+                galleryItems.forEach((item, index) => {
+                    if (index >= 4) {
+                        item.classList.remove('show');
+                        item.classList.add('hidden');
+                    }
+                });
+                viewAllBtn.textContent = 'View All Photos';
+                allImagesVisible = false;
+                
+                // Scroll to gallery section
+                document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Lightbox Functionality
+        const lightbox = document.querySelector('.lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+        const lightboxClose = lightbox.querySelector('.lightbox-close');
+        const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+        const lightboxNext = lightbox.querySelector('.lightbox-next');
+        const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+
+        let currentImageIndex = 0;
+
+        // Open lightbox
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentImageIndex = index;
+                updateLightbox();
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Update lightbox content
+        function updateLightbox() {
+            const imgSrc = galleryItems[currentImageIndex].querySelector('img').src;
+            const imgAlt = galleryItems[currentImageIndex].querySelector('img').alt;
+            const caption = galleryItems[currentImageIndex].querySelector('.gallery-text').textContent;
+            
+            lightboxImg.src = imgSrc;
+            lightboxImg.alt = imgAlt;
+            lightboxCaption.textContent = caption;
+        }
+
+        // Close lightbox
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Navigation
+        lightboxPrev.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex - 1 + galleryItems.length) % galleryItems.length;
+            updateLightbox();
+        });
+
+        lightboxNext.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex + 1) % galleryItems.length;
+            updateLightbox();
+        });
+
+        // Close on outside click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            
+            if (e.key === 'Escape') {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            } else if (e.key === 'ArrowLeft') {
+                currentImageIndex = (currentImageIndex - 1 + galleryItems.length) % galleryItems.length;
+                updateLightbox();
+            } else if (e.key === 'ArrowRight') {
+                currentImageIndex = (currentImageIndex + 1) % galleryItems.length;
+                updateLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
